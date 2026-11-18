@@ -99,13 +99,13 @@ use_frameworks! :linkage => :static
 
 target 'YourApp' do
   # ATF ad SDK core
-  pod 'ATFOpenAdSDK', '1.4.0.1'
+  pod 'ATFOpenAdSDK', '1.4.0.2'
 
   # Third-party ad adapters (add only what you need)
   # pod 'ATFOAppLovinAdapter'  # source-only, not published to atfo-specs yet
   pod 'ATFOBaiduAdapter', '1.4.0.0'
   pod 'ATFOBeiZiAdapter', '1.4.0.0'
-  pod 'ATFOGDTAdapter', '1.4.0.0'
+  pod 'ATFOGDTAdapter', '1.4.0.2'
   # pod 'ATFOGoogleAdMobAdapter'  # source-only, not published to atfo-specs yet
   pod 'ATFOGroMoreAdapter', '1.4.0.0'
   pod 'ATFOMeiShuAdapter', '1.4.0.0'
