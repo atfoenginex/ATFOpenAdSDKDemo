@@ -20,7 +20,7 @@ target 'ATFOpenAdSDKDemo' do
   pod 'SDWebImage'
 
   # ATF 广告 SDK 核心
-  pod 'ATFOpenAdSDK', '1.4.0.0'
+  pod 'ATFOpenAdSDK', '1.4.0.1'
 
   # 三方广告适配器（按需增删，版本以 atfo-specs 已发布版本为准）
   pod 'ATFOBaiduAdapter', '1.4.0.0'
