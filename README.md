@@ -100,7 +100,7 @@ use_frameworks! :linkage => :static
 
 target 'YourApp' do
   # ATF 广告 SDK 核心
-  pod 'ATFOpenAdSDK', '1.4.0.0'
+  pod 'ATFOpenAdSDK', '1.4.0.1'
 
   # 三方广告适配器（按需引入）
   # pod 'ATFOAppLovinAdapter'  # 仅源码接入，尚未发布到 atfo-specs
@@ -227,7 +227,7 @@ adSlot.AdType = ATFOpenSDKAdTypeSplash;          // 广告类型
 
 Swift 中 `slotID` 已改为非可选字符串，可继续先创建 `AdSlot()` 后赋值，或使用 `AdSlot(slotID:adType:adSize:)` 初始化。
 
-加载成功回调中的 `ATFOAdInfo` 新增行业分类只读属性 `adFirstCategory` 和 `adSecondCategory`，当前由优量汇适配器回填，其它渠道为 `nil`。
+加载成功回调中的 `ATFOAdInfo` 通过只读属性 `adFirstCategory` 和 `adSecondCategory` 提供行业标签信息。优量汇分别回填一级、二级行业分类长 ID；从 1.4.0.1 起，API 广告分别回填平台统一行业 ID 和行业分类版本。其它渠道未提供对应信息时为 `nil`。
 
 1.4.0.0 移除了开屏、插屏和信息流广告的旧无参回调，仅保留带广告对象的回调。Swift delegate 的失败回调参数已由 `NSError` 改为 `Error`；Objective-C 接入仍使用 `NSError`。
 

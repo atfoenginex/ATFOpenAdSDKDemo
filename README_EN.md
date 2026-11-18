@@ -99,7 +99,7 @@ use_frameworks! :linkage => :static
 
 target 'YourApp' do
   # ATF ad SDK core
-  pod 'ATFOpenAdSDK', '1.4.0.0'
+  pod 'ATFOpenAdSDK', '1.4.0.1'
 
   # Third-party ad adapters (add only what you need)
   # pod 'ATFOAppLovinAdapter'  # source-only, not published to atfo-specs yet
@@ -226,7 +226,7 @@ adSlot.AdType = ATFOpenSDKAdTypeSplash;          // ad type
 
 In Swift, `slotID` is now a non-optional string. You can still create an `AdSlot()` and assign it later, or use `AdSlot(slotID:adType:adSize:)`.
 
-The `ATFOAdInfo` passed to load-success callbacks now exposes the read-only industry category properties `adFirstCategory` and `adSecondCategory`. They are currently populated by the GDT adapter and are `nil` for other sources.
+The read-only `adFirstCategory` and `adSecondCategory` properties on `ATFOAdInfo` expose industry tags in load-success callbacks. For GDT, they contain the first- and second-level industry category IDs. Starting with 1.4.0.1, API ads provide the platform-wide industry ID and the industry category version, respectively. Other sources return `nil` when that information is unavailable.
 
 Version 1.4.0.0 removes the legacy no-argument splash, interstitial and feed callbacks; use the callbacks that include the ad object. In Swift, delegate failure callbacks now receive `Error` instead of `NSError`; Objective-C integrations continue to use `NSError`.
 
