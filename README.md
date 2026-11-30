@@ -105,16 +105,16 @@ target 'YourApp' do
   # 三方广告适配器（按需引入）
   # pod 'ATFOAppLovinAdapter'  # 仅源码接入，尚未发布到 atfo-specs
   pod 'ATFOBaiduAdapter', '1.4.0.0'
-  pod 'ATFOBeiZiAdapter', '1.4.0.0'
-  pod 'ATFOGDTAdapter', '1.4.0.2'
+  pod 'ATFOBeiZiAdapter', '1.4.0.3'
+  pod 'ATFOGDTAdapter', '1.4.0.3'
   # pod 'ATFOGoogleAdMobAdapter'  # 仅源码接入，尚未发布到 atfo-specs
   pod 'ATFOGroMoreAdapter', '1.4.0.0'
-  pod 'ATFOMeiShuAdapter', '1.4.0.0'
-  pod 'ATFONoahAdapter', '1.4.0.0'
-  pod 'ATFONoahAdapter/UTDID', '1.4.0.0'
-  pod 'ATFOQuMengAdapter', '1.4.0.0'
-  pod 'ATFOSigmobAdapter', '1.4.0.0'
-  pod 'ATFOYoukuAdapter', '1.4.0.0'
+  pod 'ATFOMeiShuAdapter', '1.4.0.3'
+  pod 'ATFONoahAdapter', '1.4.0.3'
+  pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
+  pod 'ATFOQuMengAdapter', '1.4.0.3'
+  pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOYoukuAdapter', '1.4.0.3'
 end
 
 post_install do |installer|

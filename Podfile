@@ -24,15 +24,15 @@ target 'ATFOpenAdSDKDemo' do
 
   # 三方广告适配器（按需增删，版本以 atfo-specs 已发布版本为准）
   pod 'ATFOBaiduAdapter', '1.4.0.0'
-  pod 'ATFOBeiZiAdapter', '1.4.0.0'
-  pod 'ATFOGDTAdapter', '1.4.0.2'
+  pod 'ATFOBeiZiAdapter', '1.4.0.3'
+  pod 'ATFOGDTAdapter', '1.4.0.3'
   pod 'ATFOGroMoreAdapter', '1.4.0.0'
-  pod 'ATFOMeiShuAdapter', '1.4.0.0'
-  pod 'ATFONoahAdapter', '1.4.0.0'
-  pod 'ATFONoahAdapter/UTDID', '1.4.0.0'
-  pod 'ATFOQuMengAdapter', '1.4.0.0'
-  pod 'ATFOSigmobAdapter', '1.4.0.0'
-  pod 'ATFOYoukuAdapter', '1.4.0.0'
+  pod 'ATFOMeiShuAdapter', '1.4.0.3'
+  pod 'ATFONoahAdapter', '1.4.0.3'
+  pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
+  pod 'ATFOQuMengAdapter', '1.4.0.3'
+  pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOYoukuAdapter', '1.4.0.3'
 end
 
 post_install do |installer|
