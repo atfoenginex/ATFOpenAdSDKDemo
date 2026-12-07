@@ -170,13 +170,13 @@ import ATFOpenAdSDK
 
 ### 4.4 TopOn 自定义广告平台
 
-`ATFOTopOnADNAdapter` 只能搭配带 eCPM 的主 SDK（`1.4.0.5` 起）使用，适配器读取 `AdInfo.ecpm` 并以 C2S 竞价回传 TopOn。安装后在 TopOn 后台按「自定义广告平台」配置：
+安装 `ATFOTopOnADNAdapter` 后，在 TopOn 后台按「自定义广告平台」把 ATFO 接进来：
 
 - 应用维度参数：`app_id` / `media_id` / `secret`（可选 `environment`）
 - 广告源参数：`slot_id`（ATFO 广告位 ID）
 - 广告源类名：开屏 `ATFTopOnADNSplashAdapter`、插屏 `ATFTopOnADNInterstitialAdapter`、激励视频 `ATFTopOnADNRewardedVideoAdapter`、信息流 `ATFTopOnADNNativeAdapter`，网络名 `ATFO`
 
-完整说明见 SDK 仓库 `docs/TopOn 自定义广告平台接入说明.md`。
+参数取值、C2S 竞价与回调说明见 [TopOn 自定义广告平台接入说明](docs/TopOn-自定义广告平台接入说明.md)。
 
 ## 5. SDK 初始化
 

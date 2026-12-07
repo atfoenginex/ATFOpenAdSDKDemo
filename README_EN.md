@@ -169,13 +169,13 @@ Version 1.3.3.0 adds `ATFOGoogleAdMobAdapter` and `ATFOAppLovinAdapter`. Install
 
 ### 4.4 TopOn Custom Ad Platform
 
-`ATFOTopOnADNAdapter` requires a main SDK built with eCPM (`1.4.0.5` or later); it reads `AdInfo.ecpm` and reports it to TopOn as a C2S bid. Configure it in the TopOn dashboard as a custom ad platform:
+After installing `ATFOTopOnADNAdapter`, add ATFO as a custom ad platform in the TopOn dashboard:
 
 - App-level parameters: `app_id` / `media_id` / `secret` (optional `environment`)
 - Ad-source parameter: `slot_id` (the ATFO ad slot ID)
 - Ad-source class names: splash `ATFTopOnADNSplashAdapter`, interstitial `ATFTopOnADNInterstitialAdapter`, rewarded video `ATFTopOnADNRewardedVideoAdapter`, feed `ATFTopOnADNNativeAdapter`; network name `ATFO`
 
-See `docs/TopOn 自定义广告平台接入说明.md` in the SDK repository for the full guide.
+See [TopOn Custom Ad Platform Integration Guide](docs/TopOn-Custom-Ad-Platform.md) for parameter details, C2S bidding and callback behavior.
 
 ## 5. SDK Initialization
 
