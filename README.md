@@ -100,7 +100,7 @@ use_frameworks! :linkage => :static
 
 target 'YourApp' do
   # ATF 广告 SDK 核心
-  pod 'ATFOpenAdSDK', '1.4.0.2'
+  pod 'ATFOpenAdSDK', '1.4.0.5'
 
   # 三方广告适配器（按需引入）
   # pod 'ATFOAppLovinAdapter'  # 仅源码接入，尚未发布到 atfo-specs
@@ -114,6 +114,7 @@ target 'YourApp' do
   pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
   pod 'ATFOQuMengAdapter', '1.4.0.3'
   pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOTopOnADNAdapter', '1.4.0.5'
   pod 'ATFOYoukuAdapter', '1.4.0.3'
 end
 
@@ -166,6 +167,16 @@ import ATFOpenAdSDK
 - AppLovin MAX 支持开屏（App Open）、插屏、激励视频和信息流自渲染，信息流广告位需配置为 `render_type = self`。
 - 新增 Objective-C 公开属性 `NSString.applovinSourceID` 和 `NSString.admobSourceID`，当前值分别为 `applovin` 和 `admob_test`。服务端 `sdk_config_list` 的 `name` 与广告位 `ad_source` 必须使用相同值，否则适配器不会匹配。
 - 两个适配器都支持 `sdk_options["ios_privacy"]` 下的 `idfa` 开关；还需要按各广告源要求补齐 `SKAdNetworkItems` 等 `Info.plist` 配置。
+
+### 4.4 TopOn 自定义广告平台
+
+`ATFOTopOnADNAdapter` 只能搭配带 eCPM 的主 SDK（`1.4.0.5` 起）使用，适配器读取 `AdInfo.ecpm` 并以 C2S 竞价回传 TopOn。安装后在 TopOn 后台按「自定义广告平台」配置：
+
+- 应用维度参数：`app_id` / `media_id` / `secret`（可选 `environment`）
+- 广告源参数：`slot_id`（ATFO 广告位 ID）
+- 广告源类名：开屏 `ATFTopOnADNSplashAdapter`、插屏 `ATFTopOnADNInterstitialAdapter`、激励视频 `ATFTopOnADNRewardedVideoAdapter`、信息流 `ATFTopOnADNNativeAdapter`，网络名 `ATFO`
+
+完整说明见 SDK 仓库 `docs/TopOn 自定义广告平台接入说明.md`。
 
 ## 5. SDK 初始化
 

@@ -99,7 +99,7 @@ use_frameworks! :linkage => :static
 
 target 'YourApp' do
   # ATF ad SDK core
-  pod 'ATFOpenAdSDK', '1.4.0.2'
+  pod 'ATFOpenAdSDK', '1.4.0.5'
 
   # Third-party ad adapters (add only what you need)
   # pod 'ATFOAppLovinAdapter'  # source-only, not published to atfo-specs yet
@@ -113,6 +113,7 @@ target 'YourApp' do
   pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
   pod 'ATFOQuMengAdapter', '1.4.0.3'
   pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOTopOnADNAdapter', '1.4.0.5'
   pod 'ATFOYoukuAdapter', '1.4.0.3'
 end
 
@@ -165,6 +166,16 @@ Version 1.3.3.0 adds `ATFOGoogleAdMobAdapter` and `ATFOAppLovinAdapter`. Install
 - AppLovin MAX supports App Open splash, interstitial, rewarded video and self-rendered feed. Feed ad units must use `render_type = self`.
 - The new public Objective-C properties are `NSString.applovinSourceID` and `NSString.admobSourceID`; their current values are `applovin` and `admob_test`. The `name` in `sdk_config_list` and the `ad_source` on each ad unit must match these values or the adapter will not be selected.
 - Both adapters honor the `idfa` switch under `sdk_options["ios_privacy"]`. Add the network-specific `Info.plist` entries, including `SKAdNetworkItems`, before integration testing.
+
+### 4.4 TopOn Custom Ad Platform
+
+`ATFOTopOnADNAdapter` requires a main SDK built with eCPM (`1.4.0.5` or later); it reads `AdInfo.ecpm` and reports it to TopOn as a C2S bid. Configure it in the TopOn dashboard as a custom ad platform:
+
+- App-level parameters: `app_id` / `media_id` / `secret` (optional `environment`)
+- Ad-source parameter: `slot_id` (the ATFO ad slot ID)
+- Ad-source class names: splash `ATFTopOnADNSplashAdapter`, interstitial `ATFTopOnADNInterstitialAdapter`, rewarded video `ATFTopOnADNRewardedVideoAdapter`, feed `ATFTopOnADNNativeAdapter`; network name `ATFO`
+
+See `docs/TopOn 自定义广告平台接入说明.md` in the SDK repository for the full guide.
 
 ## 5. SDK Initialization
 
