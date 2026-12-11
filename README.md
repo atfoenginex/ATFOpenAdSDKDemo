@@ -188,8 +188,8 @@ config.appID = @"YOUR_APP_ID";
 config.mediaID = @"YOUR_MEDIA_ID";
 config.secretKey = @"YOUR_SECRET_KEY";
 
-// 开发环境会输出更完整的联调日志，上线请改为 ATFOEnvironmentProduction
-config.environmentType = ATFOEnvironmentDevelopment;
+// 开发环境会输出更完整的联调日志，上线请改为 ATFOEnvironmentTypeProduction
+config.environmentType = ATFOEnvironmentTypeDevelopment;
 [ATFOADLogSetting setATFOADOnLineLoggingEnabled:YES];
 
 // 如已自行获取设备标识，可按需传入（不传则由 SDK 自行采集）
@@ -236,7 +236,7 @@ adSlot.adSize = CGSizeMake(width, height);       // 广告尺寸
 adSlot.AdType = ATFOpenSDKAdTypeSplash;          // 广告类型
 ```
 
-Swift 中 `slotID` 已改为非可选字符串，可继续先创建 `AdSlot()` 后赋值，或使用 `AdSlot(slotID:adType:adSize:)` 初始化。
+Swift 中 `slotID` 已改为非可选字符串，可继续先创建 `AdSlot()` 后赋值，或使用 `AdSlot(slotID:AdType:adSize:)` 初始化。
 
 加载成功回调中的 `ATFOAdInfo` 通过只读属性 `adFirstCategory` 和 `adSecondCategory` 提供行业标签信息。优量汇分别回填一级、二级行业分类长 ID；从 1.4.0.1 起，API 广告分别回填平台统一行业 ID 和行业分类版本。其它渠道未提供对应信息时为 `nil`。
 
@@ -469,7 +469,7 @@ Demo 的 `Info.plist` 已包含以下配置，接入时请按需同步到你的�
 [ATFOADLogSetting setATFOADOnLineLoggingEnabled:YES];
 
 // 开发环境会输出更完整的联调日志
-config.environmentType = ATFOEnvironmentDevelopment;
+config.environmentType = ATFOEnvironmentTypeDevelopment;
 ```
 
 Demo 在 `DemoConfig.h` 中提供了日志相关开关：
