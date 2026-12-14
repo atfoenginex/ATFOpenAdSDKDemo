@@ -187,8 +187,8 @@ config.appID = @"YOUR_APP_ID";
 config.mediaID = @"YOUR_MEDIA_ID";
 config.secretKey = @"YOUR_SECRET_KEY";
 
-// Development prints more integration logs; switch to ATFOEnvironmentProduction before release
-config.environmentType = ATFOEnvironmentDevelopment;
+// Development prints more integration logs; switch to ATFOEnvironmentTypeProduction before release
+config.environmentType = ATFOEnvironmentTypeDevelopment;
 [ATFOADLogSetting setATFOADOnLineLoggingEnabled:YES];
 
 // Pass device identifiers only if you collect them yourself (otherwise the SDK handles it)
@@ -235,7 +235,7 @@ adSlot.adSize = CGSizeMake(width, height);       // ad size
 adSlot.AdType = ATFOpenSDKAdTypeSplash;          // ad type
 ```
 
-In Swift, `slotID` is now a non-optional string. You can still create an `AdSlot()` and assign it later, or use `AdSlot(slotID:adType:adSize:)`.
+In Swift, `slotID` is now a non-optional string. You can still create an `AdSlot()` and assign it later, or use `AdSlot(slotID:AdType:adSize:)`.
 
 The read-only `adFirstCategory` and `adSecondCategory` properties on `ATFOAdInfo` expose industry tags in load-success callbacks. For GDT, they contain the first- and second-level industry category IDs. Starting with 1.4.0.1, API ads provide the platform-wide industry ID and the industry category version, respectively. Other sources return `nil` when that information is unavailable.
 
@@ -468,7 +468,7 @@ Creatives and landing pages may use HTTP. The demo enables `NSAllowsArbitraryLoa
 [ATFOADLogSetting setATFOADOnLineLoggingEnabled:YES];
 
 // Development prints more integration logs
-config.environmentType = ATFOEnvironmentDevelopment;
+config.environmentType = ATFOEnvironmentTypeDevelopment;
 ```
 
 The demo exposes log-related switches in `DemoConfig.h`:
