@@ -103,21 +103,31 @@ target 'YourApp' do
 
   # Third-party ad adapters (add only what you need)
   # pod 'ATFOAppLovinAdapter'  # source-only, not published to atfo-specs yet
-  pod 'ATFOBaiduAdapter', '1.4.0.0'
-  pod 'ATFOBeiZiAdapter', '1.4.0.3'
-  pod 'ATFOGDTAdapter', '1.4.0.3'
+  pod 'ATFOBaiduAdapter', '1.4.0.5'
+  pod 'ATFOBeiZiAdapter', '1.4.0.5'
+  pod 'ATFOGDTAdapter', '1.4.0.5'
   # pod 'ATFOGoogleAdMobAdapter'  # source-only, not published to atfo-specs yet
-  pod 'ATFOGroMoreAdapter', '1.4.0.0'
-  pod 'ATFOMeiShuAdapter', '1.4.0.3'
-  pod 'ATFONoahAdapter', '1.4.0.3'
-  pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
-  pod 'ATFOQuMengAdapter', '1.4.0.3'
-  pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOGroMoreAdapter', '1.4.0.5'
+  pod 'ATFOMeiShuAdapter', '1.4.0.5'
+  pod 'ATFONoahAdapter', '1.4.0.5'
+  pod 'ATFONoahAdapter/UTDID', '1.4.0.5'
+  pod 'ATFOQuMengAdapter', '1.4.0.5'
+  pod 'ATFOSigmobAdapter', '1.4.0.5'
   pod 'ATFOTopOnADNAdapter', '1.4.0.5'
-  pod 'ATFOYoukuAdapter', '1.4.0.3'
+  pod 'ATFOYoukuAdapter', '1.4.0.5'
 end
 
 post_install do |installer|
+  # Required since Xcode 26: AFNetworking 4.0.1 (pulled in by third-party ad SDKs) imports the private header
+  # <netinet6/in6.h>, which fails with "Use of private header from outside its module"
+  af_dir = File.join(installer.sandbox.pod_dir('AFNetworking'), 'AFNetworking')
+  Dir.glob(File.join(af_dir, '**', '*.{h,m}')).each do |file|
+    content = File.read(file)
+    next unless content.include?('#import <netinet6/in6.h>')
+    File.chmod(File.stat(file).mode | 0o200, file)
+    File.write(file, content.gsub('#import <netinet6/in6.h>', ''))
+  end
+
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
@@ -139,6 +149,15 @@ Then run:
 ```bash
 pod install
 ```
+
+**Choosing versions**: two core SDK versions are published on atfo-specs; pick the one agreed with your account manager. **Always use 1.4.0.5 for the adapters.**
+
+| Core SDK | Price | Notes |
+| --- | --- | --- |
+| `ATFOpenAdSDK 1.4.0.5` | With price | `ATFOAdInfo.ecpm` (in fen) |
+| `ATFOpenAdSDK 1.4.0.2` | Without price | No `ecpm`; all other APIs are the same |
+
+Do not use the older adapters (1.4.0.0 and 1.4.0.3, as previously listed here): they were built against core SDK 1.4.0.0. Their podspecs declare `~> 1.4.0`, so `pod install` succeeds, but linking against core 1.4.0.2 / 1.4.0.5 fails with `Undefined symbols` such as `AdapterDesc.adapterID`, `ATFOAdapterFactory` and `DispatchQueueManager.executeOnMainQueue`.
 
 Starting with 1.4.0.0, `ATFOFancyAdapter` is no longer shipped; remove it from an existing Podfile. `ATFOGroMoreAdapter` uses `Ads-CN/CSJMediation-Only` and does not depend on GroMore live components.
 
@@ -361,9 +380,21 @@ self.feedAd = [[ATFOFeedAd alloc] initWithSlot:adSlot];
 self.feedAd.delegate = self;
 self.feedAd.rootViewController = self;   // used for ad landing pages
 [self.feedAd loadAdData];
+```
 
-// Render after loading succeeds
-[self.feedAd render];
+Call `render` in the load callback, then take the ad view from `adView` once rendering succeeds and add it to your container:
+
+```objc
+- (void)atfo_feedLoadedBy:(ATFOFeedAd *)feedAd with:(ATFOAdInfo *)adInfo {
+    [feedAd render];
+}
+
+- (void)atfo_feedRenderedBy:(ATFOFeedAd *)feedAd {
+    UIView *adView = feedAd.adView;   // the template ad view
+    if (!adView) { return; }
+    [self.adContainer addSubview:adView];
+    // Lay out the container using adView.bounds height (in a list, update the cell height)
+}
 ```
 
 Callbacks (`ATFOAdFeedDelegate`):
@@ -405,6 +436,17 @@ For self-rendering feeds the publisher builds the view. The SDK hands over the c
     [renderView configureWith:adObject];
 }
 ```
+
+`FeedSelfRenderView` is your own view. Common fields of the creative object `id<ATFOUnifiedNativeAdObject>`:
+
+| Field | Description |
+| --- | --- |
+| `title` / `desc` | Title and description |
+| `imageUrl` / `imageWidth` / `imageHeight` | Main image URL and size (note: `imageUrl`, not `imageURL`) |
+| `iconUrl` | Icon URL |
+| `atfoAdButtonText` | Button text; may be empty, in which case supply your own (e.g. "Learn more") |
+| `mediaView` | Player view for video creatives; add it to the card when non-nil |
+| `adLogoView` / `adLogoImageURL` | Ad badge; must be displayed |
 
 ### 6.6 Clearing the Slot Cache (New in 1.3.2.0)
 

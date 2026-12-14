@@ -104,21 +104,31 @@ target 'YourApp' do
 
   # 三方广告适配器（按需引入）
   # pod 'ATFOAppLovinAdapter'  # 仅源码接入，尚未发布到 atfo-specs
-  pod 'ATFOBaiduAdapter', '1.4.0.0'
-  pod 'ATFOBeiZiAdapter', '1.4.0.3'
-  pod 'ATFOGDTAdapter', '1.4.0.3'
+  pod 'ATFOBaiduAdapter', '1.4.0.5'
+  pod 'ATFOBeiZiAdapter', '1.4.0.5'
+  pod 'ATFOGDTAdapter', '1.4.0.5'
   # pod 'ATFOGoogleAdMobAdapter'  # 仅源码接入，尚未发布到 atfo-specs
-  pod 'ATFOGroMoreAdapter', '1.4.0.0'
-  pod 'ATFOMeiShuAdapter', '1.4.0.3'
-  pod 'ATFONoahAdapter', '1.4.0.3'
-  pod 'ATFONoahAdapter/UTDID', '1.4.0.3'
-  pod 'ATFOQuMengAdapter', '1.4.0.3'
-  pod 'ATFOSigmobAdapter', '1.4.0.3'
+  pod 'ATFOGroMoreAdapter', '1.4.0.5'
+  pod 'ATFOMeiShuAdapter', '1.4.0.5'
+  pod 'ATFONoahAdapter', '1.4.0.5'
+  pod 'ATFONoahAdapter/UTDID', '1.4.0.5'
+  pod 'ATFOQuMengAdapter', '1.4.0.5'
+  pod 'ATFOSigmobAdapter', '1.4.0.5'
   pod 'ATFOTopOnADNAdapter', '1.4.0.5'
-  pod 'ATFOYoukuAdapter', '1.4.0.3'
+  pod 'ATFOYoukuAdapter', '1.4.0.5'
 end
 
 post_install do |installer|
+  # Xcode 26 起必须加：AFNetworking 4.0.1（三方广告 SDK 传递引入）引用了系统私有头 <netinet6/in6.h>，
+  # 不去掉会报「Use of private header from outside its module」编译失败
+  af_dir = File.join(installer.sandbox.pod_dir('AFNetworking'), 'AFNetworking')
+  Dir.glob(File.join(af_dir, '**', '*.{h,m}')).each do |file|
+    content = File.read(file)
+    next unless content.include?('#import <netinet6/in6.h>')
+    File.chmod(File.stat(file).mode | 0o200, file)
+    File.write(file, content.gsub('#import <netinet6/in6.h>', ''))
+  end
+
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
       config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
@@ -140,6 +150,15 @@ end
 ```bash
 pod install
 ```
+
+**版本怎么选**：主 SDK 在 atfo-specs 上有两个版本，按商务约定二选一；**适配器一律用 1.4.0.5**。
+
+| 主 SDK | 价格 | 说明 |
+| --- | --- | --- |
+| `ATFOpenAdSDK 1.4.0.5` | 带价格 | `ATFOAdInfo.ecpm`（分） |
+| `ATFOpenAdSDK 1.4.0.2` | 不带价格 | 没有 `ecpm`，其他接口相同 |
+
+不要用旧版适配器（本文以前列的 1.4.0.0、1.4.0.3）：它们是对着 1.4.0.0 主 SDK 编译的，podspec 虽然写的是 `~> 1.4.0`、`pod install` 能装上，但配 1.4.0.2 / 1.4.0.5 主 SDK 时链接失败，报 `Undefined symbols`：`AdapterDesc.adapterID`、`ATFOAdapterFactory`、`DispatchQueueManager.executeOnMainQueue` 等。
 
 从 1.4.0.0 起，仓库不再提供 `ATFOFancyAdapter`，已有集成请从 Podfile 移除该适配器。`ATFOGroMoreAdapter` 使用 `Ads-CN/CSJMediation-Only`，不依赖 GroMore 直播组件。
 
@@ -362,9 +381,21 @@ self.feedAd = [[ATFOFeedAd alloc] initWithSlot:adSlot];
 self.feedAd.delegate = self;
 self.feedAd.rootViewController = self;   // 用于广告跳转
 [self.feedAd loadAdData];
+```
 
-// 加载成功后渲染
-[self.feedAd render];
+加载成功后在回调里 `render`，渲染成功后从 `adView` 取广告视图放进自己的容器：
+
+```objc
+- (void)atfo_feedLoadedBy:(ATFOFeedAd *)feedAd with:(ATFOAdInfo *)adInfo {
+    [feedAd render];
+}
+
+- (void)atfo_feedRenderedBy:(ATFOFeedAd *)feedAd {
+    UIView *adView = feedAd.adView;   // 模板广告视图
+    if (!adView) { return; }
+    [self.adContainer addSubview:adView];
+    // 按 adView.bounds 的高度布局容器（列表里就是更新 cell 高度）
+}
 ```
 
 回调（`ATFOAdFeedDelegate`）：
@@ -406,6 +437,17 @@ self.feedAd.rootViewController = self;   // 用于广告跳转
     [renderView configureWith:adObject];
 }
 ```
+
+`FeedSelfRenderView` 是接入方自己的视图。素材对象 `id<ATFOUnifiedNativeAdObject>` 常用字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` / `desc` | 标题、描述 |
+| `imageUrl` / `imageWidth` / `imageHeight` | 主图地址和尺寸（注意是 `imageUrl`，不是 `imageURL`） |
+| `iconUrl` | 图标地址 |
+| `atfoAdButtonText` | 按钮文案，可能为空，为空时宿主自己写（如「查看详情」） |
+| `mediaView` | 视频素材的播放视图，非空时放进卡片 |
+| `adLogoView` / `adLogoImageURL` | 广告标识，需展示 |
 
 ### 6.6 清除广告位缓存（1.3.2.0 新增）
 
