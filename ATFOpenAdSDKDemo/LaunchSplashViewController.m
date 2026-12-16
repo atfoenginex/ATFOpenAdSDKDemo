@@ -1,15 +1,12 @@
 #import "LaunchSplashViewController.h"
-#import "AppDelegate.h"
-#import "DemoConfig.h"
 #import "ViewController.h"
-@import ATFOpenAdSDK;
+#import "AppDelegate.h"
 
 @interface LaunchSplashViewController () <ATFOAdSplashDelegate>
-
-@property (nonatomic, strong) ATFOSplashAd *splashAd;
-@property (nonatomic, assign) BOOL loadStarted;
-@property (nonatomic, assign) BOOL finished;
-
+@property (nonatomic, strong) ATFOSplashAd *ad;
+@property (nonatomic) BOOL started;
+@property (nonatomic) BOOL showing;
+@property (nonatomic) BOOL finished;
 @end
 
 @implementation LaunchSplashViewController
@@ -17,72 +14,107 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.view.backgroundColor = UIColor.systemBackgroundColor;
+    UIActivityIndicatorView *spinner = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleLarge];
+    spinner.center = self.view.center;
+    spinner.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleRightMargin |
+                               UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleBottomMargin;
+    [self.view addSubview:spinner];
+    [spinner startAnimating];
 }
 
-- (void)loadSplash {
-    if (self.loadStarted || self.finished) {
-        return;
-    }
-    self.loadStarted = YES;
+- (void)viewDidAppear:(BOOL)animated {
+    [super viewDidAppear:animated];
+    if (self.started) return;
+    self.started = YES;
+    [self.home loadViewIfNeeded];
+    [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(startWhenReady:)
+                                              name:DemoInitializationFinished object:nil];
+    [self startWhenReady:nil];
 
-    ATFOAdSlot *adSlot = [[ATFOAdSlot alloc] init];
-    adSlot.slotID = DEMO_SPLASH_SLOT_ID;
-    adSlot.adSize = CGSizeMake(DEMO_SPLASH_WIDTH, DEMO_SPLASH_HEIGHT - 120);
-    adSlot.AdType = ATFOpenSDKAdTypeSplash;
-
-    self.splashAd = [[ATFOSplashAd alloc] initWithSlot:adSlot];
-    self.splashAd.delegate = self;
-    self.splashAd.customBottomView = UIView.new;
-    self.splashAd.rootViewController = self;
-    [self.splashAd loadAdData];
-}
-
-- (void)showHome {
-    if (![NSThread isMainThread]) {
-        dispatch_async(dispatch_get_main_queue(), ^{
-            [self showHome];
-        });
-        return;
-    }
-    if (self.finished) {
-        return;
-    }
-    self.finished = YES;
-
-    self.splashAd.delegate = nil;
-    self.splashAd = nil;
-
-    UINavigationController *navigationController = self.navigationController;
-    if (navigationController) {
-        [navigationController setViewControllers:@[ViewController.new] animated:NO];
-    }
-    AppDelegate *appDelegate = (AppDelegate *)UIApplication.sharedApplication.delegate;
-    [appDelegate startupSplashDidFinish:self];
-}
-
-#pragma mark - ATFOAdSplashDelegate
-
-- (void)atfo_splashLoadedBy:(ATFOSplashAd *)splashAd with:(ATFOAdInfo *)adInfo {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (self.finished) {
-            return;
+    // 只限制等待初始化和加载的时间，广告展示期间由 SDK 管理关闭。
+    __weak typeof(self) weakSelf = self;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 6 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        if (!weakSelf.showing && !weakSelf.finished) {
+            [weakSelf.home log:@"冷启动等待超时，进入首页"];
+            [weakSelf finish];
         }
-        [splashAd showSplashInRootViewController:self];
     });
 }
 
-- (void)atfo_splashLoadFailedBy:(ATFOSplashAd *)splashAd with:(NSError *)error {
-    NSLog(@"❌ 启动开屏加载失败：%@", error.localizedDescription);
-    [self showHome];
+- (void)finish {
+    if (self.finished) return;
+    self.finished = YES;
+    self.ad.delegate = nil;
+    [self.ad destroyAd];
+    self.ad = nil;
+    [self.navigationController setViewControllers:@[self.home] animated:NO];
 }
 
-- (void)atfo_splashShowFailedBy:(ATFOSplashAd *)splashAd with:(NSError *)error {
-    NSLog(@"❌ 启动开屏展示失败：%@", error.localizedDescription);
-    [self showHome];
+// 接入时照抄这段：等初始化完成且启动页可见，再加载一次开屏。
+- (void)startWhenReady:(NSNotification *)notification {
+    AppDelegate *app = AppDelegate.current;
+    if (!app.result || self.finished || self.ad) return;
+    if (!app.ready) {
+        [self finish];
+        return;
+    }
+    NSString *slotID = [DemoConfig slotForPage:@"splash" defaultID:DEMO_SPLASH_SLOT_ID];
+    if (!slotID.length) {
+        [self.home log:@"冷启动开屏广告位为空，跳过加载"];
+        [self finish];
+        return;
+    }
+    [self.home log:[@"冷启动 loadAdData  slotID=" stringByAppendingString:slotID]];
+    ATFOAdSlot *slot = [[ATFOAdSlot alloc] initWithSlotID:slotID AdType:ATFOpenSDKAdTypeSplash
+                                                   adSize:self.view.window.bounds.size];
+    self.ad = [[ATFOSplashAd alloc] initWithSlot:slot];
+    self.ad.rootViewController = self;
+    self.ad.delegate = self;
+    [self.ad loadAdData];
 }
 
-- (void)atfo_splashCloseBy:(ATFOSplashAd *)splashAd {
-    [self showHome];
+- (void)atfo_splashLoadedBy:(ATFOSplashAd *)ad with:(ATFOAdInfo *)info {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (self.finished || self.showing || ad != self.ad) return;
+        [self.home log:@"atfo_splashLoadedBy  冷启动"];
+        if (!ad.isValid || !self.view.window) {
+            [self.home log:@"冷启动开屏已失效或页面不可见"];
+            [self finish];
+            return;
+        }
+        self.showing = YES;
+        [ad showSplashInRootViewController:self];
+    });
 }
+
+- (void)atfo_splashLoadFailedBy:(ATFOSplashAd *)ad with:(NSError *)error {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.home logError:error callback:@"atfo_splashLoadFailedBy"];
+        [self finish];
+    });
+}
+
+- (void)atfo_splashShowFailedBy:(ATFOSplashAd *)ad with:(NSError *)error {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.home logError:error callback:@"atfo_splashShowFailedBy"];
+        [self finish];
+    });
+}
+
+- (void)atfo_splashShowSuccessBy:(ATFOSplashAd *)ad {
+    [self.home log:@"atfo_splashShowSuccessBy  冷启动"];
+}
+
+- (void)atfo_splashClickBy:(ATFOSplashAd *)ad {
+    [self.home log:@"atfo_splashClickBy  冷启动"];
+}
+
+- (void)atfo_splashCloseBy:(ATFOSplashAd *)ad {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [self.home log:@"atfo_splashCloseBy  冷启动"];
+        [self finish];
+    });
+}
+// 接入示例结束
 
 @end

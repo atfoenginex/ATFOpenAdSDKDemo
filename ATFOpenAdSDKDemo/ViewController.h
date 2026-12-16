@@ -1,6 +1,4 @@
-#import <UIKit/UIKit.h>
+#import "DemoPage.h"
 
-@interface ViewController : UIViewController
-
+@interface ViewController : DemoPage
 @end
-
