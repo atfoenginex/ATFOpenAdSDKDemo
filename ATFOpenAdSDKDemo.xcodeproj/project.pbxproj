@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		0E77986B2DFD8A6C00C1E140 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E77985F2DFD8A6C00C1E140 /* Assets.xcassets */; };
 		0E77986D2DFD8A6C00C1E140 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0E7798622DFD8A6C00C1E140 /* LaunchScreen.storyboard */; };
-		0E77986E2DFD8A6C00C1E140 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 0E7798652DFD8A6C00C1E140 /* Main.storyboard */; };
 		0E77986F2DFD8A6C00C1E140 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E77985E2DFD8A6C00C1E140 /* AppDelegate.m */; };
 		0E7798702DFD8A6C00C1E140 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7798632DFD8A6C00C1E140 /* main.m */; };
 		0E7798712DFD8A6C00C1E140 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7798672DFD8A6C00C1E140 /* SceneDelegate.m */; };
@@ -18,16 +17,21 @@
 		0E7798752DFD8A6C00C1E140 /* InterstitialViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7798762DFD8A6C00C1E140 /* InterstitialViewController.m */; };
 		0E7798792DFD8A6C00C1E140 /* FeedViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E7798802DFD8A6C00C1E140 /* FeedViewController.m */; };
 		6900A95B7FB7CE669319A06D /* FeedSelfRenderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4D727FD9F16AA609572355A /* FeedSelfRenderView.swift */; };
+		694BE00F2003D79FBEE0A550 /* DemoPage.m in Sources */ = {isa = PBXBuildFile; fileRef = 0A3663A060A88F8DECA5B2F0 /* DemoPage.m */; };
 		7282243D306B594D00D7FAF4 /* libswiftCore.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 72F271232F85F12900672A41 /* libswiftCore.tbd */; };
 		7286519F2FB6C1F6000B2748 /* RewardViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7286519E2FB6C1F6000B2748 /* RewardViewController.m */; };
 		72F271272F85F29500672A41 /* Pods_ATFOpenAdSDKDemo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1AC9B4D70FEE9238CF5B7F2 /* Pods_ATFOpenAdSDKDemo.framework */; };
 		7482095EDB0FCBA87121C1F7 /* FeedVideoRenderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765E3086F8C4E6472A22EA5A /* FeedVideoRenderView.swift */; };
 		8A0C0D0E1F2A3B4C5D6E7F80 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B1D2E3F405162738495A6B7 /* CoreLocation.framework */; };
-		A1793101228FE0178DE20B47 /* FeedImageRenderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2C2A00EE7524351C32BA226 /* FeedImageRenderView.swift */; };
+		9904F9033B0CBD0F27A78103 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 200B7D50377955440EF2132F /* SettingsViewController.m */; };
+		A132CEA981AB3674D5E30DCD /* NativeFeedViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BD8217ACB2AE598E067F0B3F /* NativeFeedViewController.m */; };
+		D3F5CF8FB0EEED8535876CC0 /* DemoConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = C8C71B4D25DFEA65A4DCD44D /* DemoConfig.m */; };
+		E91A9E33F20BAF08E71CAE5E /* DemoAdPage.m in Sources */ = {isa = PBXBuildFile; fileRef = 7F4D42270BB55A311CDCC472 /* DemoAdPage.m */; };
 		F78A1A390000000000000001 /* LaunchSplashViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = F78A1A390000000000000003 /* LaunchSplashViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0A3663A060A88F8DECA5B2F0 /* DemoPage.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DemoPage.m; sourceTree = "<group>"; };
 		0E7798402DFD8A5B00C1E140 /* ATFOpenAdSDKDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ATFOpenAdSDKDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0E77985D2DFD8A6C00C1E140 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		0E77985E2DFD8A6C00C1E140 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
@@ -35,29 +39,29 @@
 		0E7798602DFD8A6C00C1E140 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		0E7798612DFD8A6C00C1E140 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		0E7798632DFD8A6C00C1E140 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		0E7798642DFD8A6C00C1E140 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		0E7798662DFD8A6C00C1E140 /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		0E7798672DFD8A6C00C1E140 /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
 		0E7798682DFD8A6C00C1E140 /* ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ViewController.h; sourceTree = "<group>"; };
 		0E7798692DFD8A6C00C1E140 /* ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ViewController.m; sourceTree = "<group>"; };
 		0E7798742DFD8A6C00C1E140 /* SplashViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SplashViewController.m; sourceTree = "<group>"; };
 		0E7798762DFD8A6C00C1E140 /* InterstitialViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = InterstitialViewController.m; sourceTree = "<group>"; };
-		0E7798772DFD8A6C00C1E140 /* SplashViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SplashViewController.h; sourceTree = "<group>"; };
-		0E7798782DFD8A6C00C1E140 /* InterstitialViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = InterstitialViewController.h; sourceTree = "<group>"; };
 		0E7798802DFD8A6C00C1E140 /* FeedViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FeedViewController.m; sourceTree = "<group>"; };
-		0E7798812DFD8A6C00C1E140 /* FeedViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FeedViewController.h; sourceTree = "<group>"; };
 		0ED533EA2DFDBAA0003A497D /* DemoConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DemoConfig.h; sourceTree = "<group>"; };
 		18C57DB5184996BCB7EAC912 /* Pods-ATFOpenAdSDKDemo.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ATFOpenAdSDKDemo.release.xcconfig"; path = "Target Support Files/Pods-ATFOpenAdSDKDemo/Pods-ATFOpenAdSDKDemo.release.xcconfig"; sourceTree = "<group>"; };
+		200B7D50377955440EF2132F /* SettingsViewController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		61A1B4C4982ABD3E27210E44 /* Pods-ATFOpenAdSDKDemo.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ATFOpenAdSDKDemo.debug.xcconfig"; path = "Target Support Files/Pods-ATFOpenAdSDKDemo/Pods-ATFOpenAdSDKDemo.debug.xcconfig"; sourceTree = "<group>"; };
-		7286519D2FB6C1F6000B2748 /* RewardViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RewardViewController.h; sourceTree = "<group>"; };
+		70FF4866E4439BC8CC2E83DF /* DemoPage.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DemoPage.h; sourceTree = "<group>"; };
 		7286519E2FB6C1F6000B2748 /* RewardViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RewardViewController.m; sourceTree = "<group>"; };
-		72E354072F85F4A000E1BF3F /* ATFOpenAdSDKDemo-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ATFOpenAdSDKDemo-Bridging-Header.h"; sourceTree = "<group>"; };
 		72F271232F85F12900672A41 /* libswiftCore.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libswiftCore.tbd; path = usr/lib/swift/libswiftCore.tbd; sourceTree = SDKROOT; };
 		765E3086F8C4E6472A22EA5A /* FeedVideoRenderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedVideoRenderView.swift; sourceTree = "<group>"; };
+		7F4D42270BB55A311CDCC472 /* DemoAdPage.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DemoAdPage.m; sourceTree = "<group>"; };
 		9B1D2E3F405162738495A6B7 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		A4418ADF2EAFEAAAF44B01C3 /* DemoSecret.h.example */ = {isa = PBXFileReference; includeInIndex = 1; path = DemoSecret.h.example; sourceTree = "<group>"; };
 		B1AC9B4D70FEE9238CF5B7F2 /* Pods_ATFOpenAdSDKDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ATFOpenAdSDKDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		B4D727FD9F16AA609572355A /* FeedSelfRenderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedSelfRenderView.swift; sourceTree = "<group>"; };
-		D2C2A00EE7524351C32BA226 /* FeedImageRenderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedImageRenderView.swift; sourceTree = "<group>"; };
+		BD8217ACB2AE598E067F0B3F /* NativeFeedViewController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = NativeFeedViewController.m; sourceTree = "<group>"; };
+		C8C71B4D25DFEA65A4DCD44D /* DemoConfig.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = DemoConfig.m; sourceTree = "<group>"; };
+		DFFF6868607FAD742470A8A2 /* DemoAdPage.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = DemoAdPage.h; sourceTree = "<group>"; };
 		F78A1A390000000000000002 /* LaunchSplashViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LaunchSplashViewController.h; sourceTree = "<group>"; };
 		F78A1A390000000000000003 /* LaunchSplashViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LaunchSplashViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -105,25 +109,26 @@
 				0E7798602DFD8A6C00C1E140 /* Info.plist */,
 				0E7798622DFD8A6C00C1E140 /* LaunchScreen.storyboard */,
 				0E7798632DFD8A6C00C1E140 /* main.m */,
-				0E7798652DFD8A6C00C1E140 /* Main.storyboard */,
 				0E7798662DFD8A6C00C1E140 /* SceneDelegate.h */,
 				0E7798672DFD8A6C00C1E140 /* SceneDelegate.m */,
 				0E7798682DFD8A6C00C1E140 /* ViewController.h */,
 				0E7798692DFD8A6C00C1E140 /* ViewController.m */,
 				F78A1A390000000000000002 /* LaunchSplashViewController.h */,
 				F78A1A390000000000000003 /* LaunchSplashViewController.m */,
-				0E7798772DFD8A6C00C1E140 /* SplashViewController.h */,
 				0E7798742DFD8A6C00C1E140 /* SplashViewController.m */,
-				0E7798782DFD8A6C00C1E140 /* InterstitialViewController.h */,
 				0E7798762DFD8A6C00C1E140 /* InterstitialViewController.m */,
-				0E7798812DFD8A6C00C1E140 /* FeedViewController.h */,
 				0E7798802DFD8A6C00C1E140 /* FeedViewController.m */,
-				7286519D2FB6C1F6000B2748 /* RewardViewController.h */,
 				7286519E2FB6C1F6000B2748 /* RewardViewController.m */,
 				B4D727FD9F16AA609572355A /* FeedSelfRenderView.swift */,
-				D2C2A00EE7524351C32BA226 /* FeedImageRenderView.swift */,
 				765E3086F8C4E6472A22EA5A /* FeedVideoRenderView.swift */,
-				72E354072F85F4A000E1BF3F /* ATFOpenAdSDKDemo-Bridging-Header.h */,
+				C8C71B4D25DFEA65A4DCD44D /* DemoConfig.m */,
+				A4418ADF2EAFEAAAF44B01C3 /* DemoSecret.h.example */,
+				70FF4866E4439BC8CC2E83DF /* DemoPage.h */,
+				0A3663A060A88F8DECA5B2F0 /* DemoPage.m */,
+				DFFF6868607FAD742470A8A2 /* DemoAdPage.h */,
+				7F4D42270BB55A311CDCC472 /* DemoAdPage.m */,
+				200B7D50377955440EF2132F /* SettingsViewController.m */,
+				BD8217ACB2AE598E067F0B3F /* NativeFeedViewController.m */,
 			);
 			path = ATFOpenAdSDKDemo;
 			sourceTree = "<group>";
@@ -218,7 +223,6 @@
 			files = (
 				0E77986B2DFD8A6C00C1E140 /* Assets.xcassets in Resources */,
 				0E77986D2DFD8A6C00C1E140 /* LaunchScreen.storyboard in Resources */,
-				0E77986E2DFD8A6C00C1E140 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -296,10 +300,14 @@
 				0E7798732DFD8A6C00C1E140 /* SplashViewController.m in Sources */,
 				7286519F2FB6C1F6000B2748 /* RewardViewController.m in Sources */,
 				6900A95B7FB7CE669319A06D /* FeedSelfRenderView.swift in Sources */,
-				A1793101228FE0178DE20B47 /* FeedImageRenderView.swift in Sources */,
 				7482095EDB0FCBA87121C1F7 /* FeedVideoRenderView.swift in Sources */,
 				0E7798752DFD8A6C00C1E140 /* InterstitialViewController.m in Sources */,
 				0E7798792DFD8A6C00C1E140 /* FeedViewController.m in Sources */,
+				D3F5CF8FB0EEED8535876CC0 /* DemoConfig.m in Sources */,
+				694BE00F2003D79FBEE0A550 /* DemoPage.m in Sources */,
+				E91A9E33F20BAF08E71CAE5E /* DemoAdPage.m in Sources */,
+				9904F9033B0CBD0F27A78103 /* SettingsViewController.m in Sources */,
+				A132CEA981AB3674D5E30DCD /* NativeFeedViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,14 +320,6 @@
 				0E7798612DFD8A6C00C1E140 /* Base */,
 			);
 			name = LaunchScreen.storyboard;
-			sourceTree = "<group>";
-		};
-		0E7798652DFD8A6C00C1E140 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				0E7798642DFD8A6C00C1E140 /* Base */,
-			);
-			name = Main.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -335,15 +335,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREPROCESSOR_DEFINITIONS = "COCOAPODS=1";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ATFOpenAdSDKDemo/Info.plist;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "需要访问您的位置，以便为您提供更精准的广告推荐服务。";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "请选择允许";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -357,10 +354,9 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atfo.ATFOpenAdSDKDemo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atf.adsdk.demo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "ATFOpenAdSDKDemo/ATFOpenAdSDKDemo-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -377,14 +373,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ATFOpenAdSDKDemo/Info.plist;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "需要访问您的位置，以便为您提供更精准的广告推荐服务。";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "请选择允许";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -399,10 +393,9 @@
 					"$(SDKROOT)/usr/lib/swift",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.atfo.ATFOpenAdSDKDemo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atf.adsdk.demo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "ATFOpenAdSDKDemo/ATFOpenAdSDKDemo-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

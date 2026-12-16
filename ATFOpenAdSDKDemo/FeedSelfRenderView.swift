@@ -1,124 +1,91 @@
 import UIKit
-import SDWebImage
 import ATFOpenAdSDK
 
-@objc public class FeedSelfRenderView: UIView {
+// 自渲染示例。广告标识、关闭按钮和操作按钮各自独立，点击区域在控制器中注册。
+@objc public final class FeedSelfRenderView: UIStackView {
+    @objc public let actionButton = UIButton(type: .system)
+    @objc public let closeButton = UIButton(type: .system)
 
-    private let logoImageView: UIImageView = {
-        let imageView = UIImageView()
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
-        return imageView
-    }()
-  
-  private let logoLabel = {
-    let label = UILabel()
-    label.font = .systemFont(ofSize: 11, weight: .light)
-    label.textColor = .white
-    label.translatesAutoresizingMaskIntoConstraints = false
-    return label
-  }()
+    @objc public init(material: UnifiedNativeAdObject) {
+        super.init(frame: .zero)
+        axis = .vertical
+        spacing = 6
 
-    private let closeButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("✕", for: .normal)
-        button.titleLabel?.font = .systemFont(ofSize: 14, weight: .bold)
-        button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = UIColor.black.withAlphaComponent(0.4)
-        button.layer.cornerRadius = 12
-        button.clipsToBounds = true
-        return button
-    }()
-  
-  @objc
-  public let actionButton: UIButton = {
-      let button = UIButton(type: .system)
-      button.titleLabel?.font = .systemFont(ofSize: 13, weight: .medium)
-      button.backgroundColor = UIColor(red: 1, green: 0.4, blue: 0, alpha: 1)
-      button.setTitleColor(.white, for: .normal)
-      button.layer.cornerRadius = 4
-      button.contentEdgeInsets = UIEdgeInsets(top: 4, left: 12, bottom: 4, right: 12)
-      return button
-  }()
-
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        addSubview(logoImageView)
-      addSubview(logoLabel)
-        addSubview(closeButton)
-        logoImageView.translatesAutoresizingMaskIntoConstraints = false
-        closeButton.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            logoImageView.topAnchor.constraint(equalTo: topAnchor, constant: 8),
-            logoImageView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -28),
-            logoImageView.widthAnchor.constraint(equalToConstant: 18),
-            logoImageView.heightAnchor.constraint(equalToConstant: 18),
-            logoLabel.centerYAnchor.constraint(equalTo: logoImageView.centerYAnchor),
-            logoLabel.leadingAnchor.constraint(equalTo: logoImageView.trailingAnchor, constant: 0),
-            logoLabel.heightAnchor.constraint(equalTo: logoImageView.heightAnchor, multiplier: 1),
-            closeButton.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -8),
-            closeButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
-            closeButton.widthAnchor.constraint(equalToConstant: 24),
-            closeButton.heightAnchor.constraint(equalToConstant: 24),
-        ])
-        closeButton.addTarget(self, action: #selector(didTapClose), for: .touchUpInside)
-    }
-
-    required init?(coder: NSCoder) {
-        super.init(coder: coder)
-    }
-
-    private var _onClose: (() -> Void)?
-
-    @objc public func setOnClose(_ block: @escaping () -> Void) {
-        _onClose = block
-    }
-
-    override public func layoutSubviews() {
-        super.layoutSubviews()
-        bringSubviewToFront(logoImageView)
-      bringSubviewToFront(logoLabel)
-        bringSubviewToFront(closeButton)
-    }
-
-    @objc private func didTapClose() {
-        _onClose?()
-    }
-
-    @objc public func configure(with adObject: UnifiedNativeAdObject) {
-        if let adLogoImageURL = adObject.adLogoImageURL,
-           !adLogoImageURL.isEmpty,
-           let url = URL(string: adLogoImageURL) {
-            logoImageView.sd_setImage(with: url, placeholderImage: nil)
-          logoLabel.backgroundColor = .black.withAlphaComponent(0.4)
-          logoLabel.text = "广告"
+        let header = UIStackView()
+        header.alignment = .center
+        header.spacing = 6
+        let title = label(material.title, size: 16)
+        title.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        header.addArrangedSubview(title)
+        if let logo = material.adLogoView ?? image(material.adLogoImageURL) {
+            logo.widthAnchor.constraint(equalToConstant: 40).isActive = true
+            logo.heightAnchor.constraint(equalToConstant: 18).isActive = true
+            header.addArrangedSubview(logo)
         }
-      if let logoView = adObject.adLogoView {
-        addSubview(logoView)
-        logoView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate(
-          [
-            logoView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
-            logoView.topAnchor.constraint(equalTo: topAnchor, constant: 8),
-            logoView.heightAnchor.constraint(equalToConstant: 15),
-            logoView.widthAnchor.constraint(equalToConstant: 40)
-          ]
-        )
-      }
+        header.addArrangedSubview(label("广告", size: 12))
+        closeButton.setImage(UIImage(systemName: "xmark.circle"), for: .normal)
+        closeButton.accessibilityLabel = "关闭广告"
+        closeButton.widthAnchor.constraint(equalToConstant: 36).isActive = true
+        header.addArrangedSubview(closeButton)
+        addArrangedSubview(header)
+
+        if let media = mediaView(for: material) {
+            addArrangedSubview(media)
+            let ratio = material.imageWidth > 0 && material.imageHeight > 0
+                ? CGFloat(material.imageHeight) / CGFloat(material.imageWidth) : 9.0 / 16
+            let columns = (media as? ImageRow)?.arrangedSubviews.count ?? 1
+            media.heightAnchor.constraint(equalTo: widthAnchor, multiplier: ratio / CGFloat(max(columns, 1))).isActive = true
+        }
+        if !material.desc.isEmpty {
+            addArrangedSubview(label(material.desc, size: 14))
+        }
+        actionButton.configuration = .filled()
+        actionButton.setTitle(material.atfoAdButtonText ?? "查看详情", for: .normal)
+        addArrangedSubview(actionButton)
     }
 
-    @objc public static func view(with adObject: UnifiedNativeAdObject) -> FeedSelfRenderView {
-        switch adObject.atfoMaterialType {
-        case .singleImage, .multiImage:
-            return FeedImageRenderView()
-        case .video:
-            return FeedVideoRenderView()
-        @unknown default:
-            return FeedImageRenderView()
-        }
+    public required init(coder: NSCoder) {
+        fatalError("请用 init(material:) 创建广告卡片")
     }
-  
-  deinit {
-    print("======")
-  }
+
+    private func label(_ text: String, size: CGFloat) -> UILabel {
+        let label = UILabel()
+        label.text = text
+        label.font = .systemFont(ofSize: size)
+        label.numberOfLines = 2
+        return label
+    }
+
+    private final class ImageRow: UIStackView {}
+
+    private func mediaView(for material: UnifiedNativeAdObject) -> UIView? {
+        if let view = material.mediaView { return view }
+        if let video = material.videoInfo, let url = URL(string: video.videoURL) {
+            return FeedVideoRenderView(url: url, duration: video.videoDuration, reporter: material.atfoVideoReporter)
+        }
+        if material.atfoMaterialType == .multiImage {
+            let images = material.mediaUrlList.prefix(3).compactMap { image($0) }
+            if !images.isEmpty {
+                let row = ImageRow(arrangedSubviews: images)
+                row.spacing = 4
+                row.distribution = .fillEqually
+                return row
+            }
+        }
+        return image(material.imageUrl) ?? image(material.mediaUrlList.first) ?? image(material.iconUrl)
+    }
+
+    private func image(_ address: String?) -> UIImageView? {
+        guard let address, let url = URL(string: address), url.scheme != nil else { return nil }
+        let view = UIImageView()
+        view.contentMode = .scaleAspectFit
+        view.clipsToBounds = true
+        view.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        Task { [weak view] in
+            guard let (data, _) = try? await URLSession.shared.data(from: url) else { return }
+            view?.image = UIImage(data: data)
+        }
+        return view
+    }
 }

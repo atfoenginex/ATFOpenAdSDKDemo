@@ -1,8 +1,6 @@
 #import <UIKit/UIKit.h>
+@class ViewController;
 
 @interface LaunchSplashViewController : UIViewController
-
-- (void)loadSplash;
-- (void)showHome;
-
+@property (nonatomic, strong) ViewController *home;
 @end
