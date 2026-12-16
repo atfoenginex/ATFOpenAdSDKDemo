@@ -4,7 +4,7 @@
 #   - https://github.com/atfoenginex/atfo-specs
 #   - https://cdn.cocoapods.org
 
-atfo_version = '1.4.0.5'
+atfo_version = '1.4.0.6'
 
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/atfoenginex/atfo-specs.git'
@@ -30,7 +30,6 @@ target 'ATFOpenAdSDKDemo' do
   pod 'ATFONoahAdapter/UTDID', atfo_version
   pod 'ATFOQuMengAdapter', atfo_version
   pod 'ATFOSigmobAdapter', atfo_version
-  pod 'ATFOTopOnADNAdapter', atfo_version
   pod 'ATFOYoukuAdapter', atfo_version
 end
 
