@@ -5,6 +5,7 @@
 #   - https://cdn.cocoapods.org
 
 atfo_version = '1.4.0.6'
+atfo_sdk_version = '1.4.0.7'
 
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/atfoenginex/atfo-specs.git'
@@ -18,7 +19,7 @@ use_frameworks! :linkage => :static
 
 target 'ATFOpenAdSDKDemo' do
   # ATF 广告 SDK 核心
-  pod 'ATFOpenAdSDK', atfo_version
+  pod 'ATFOpenAdSDK', atfo_sdk_version
 
   # 三方广告适配器（按需增删），与主 SDK 保持同一版本。
   pod 'ATFOBaiduAdapter', atfo_version
@@ -37,7 +38,7 @@ post_install do |installer|
   # 首页从 Info.plist 读取安装版本，无需在源码里再维护一份。
   installer.aggregate_targets.each do |target|
     target.xcconfigs.each do |name, config|
-      config.attributes['ATFO_SDK_VERSION'] = atfo_version
+      config.attributes['ATFO_SDK_VERSION'] = atfo_sdk_version
       config.save_as(target.xcconfig_path(name))
     end
   end
