@@ -7,7 +7,7 @@
 ## 三步跑起来
 
 1. **填写密钥**。在仓库根目录执行 `cp -n ATFOpenAdSDKDemo/DemoSecret.h.example ATFOpenAdSDKDemo/DemoSecret.h`。打开本地的 `DemoSecret.h`，把占位内容替换成与测试应用匹配的密钥。该文件已被 Git 忽略，留在源码同目录即可，无需加入 Xcode 工程或资源包。
-2. **安装依赖**。在仓库根目录执行 `pod install`。本版主 SDK 不带 eCPM。[Podfile](Podfile) 中主 SDK 使用 `pod 'ATFOpenAdSDK', '1.4.0.7'`，适配器保留在 `1.4.0.6`。集成到自己的工程时按需选用适配器，并保留对应依赖需要的 `post_install` 处理。
+2. **安装依赖**。在仓库根目录执行 `pod install`。本版主 SDK 不带 eCPM。[Podfile](Podfile) 中主 SDK 使用 `pod 'ATFOpenAdSDK', '1.4.0.8'`，BeiZi、GDT、GroMore、MeiShu、Noah、Sigmob 适配器使用 `1.4.0.8`，Baidu、QuMeng、Youku 保留在 `1.4.0.6`。集成到自己的工程时按需选用适配器，并保留对应依赖需要的 `post_install` 处理。
 3. **运行**。用 Xcode 打开 `ATFOpenAdSDKDemo.xcworkspace`，选择 `ATFOpenAdSDKDemo` 和真机，在 Signing & Capabilities 中选择自己的开发团队，保持自动签名，点击运行。默认会尝试一次冷启动开屏，可在首页「设置」中关闭。
 
 先确认首页显示「初始化成功」。进入广告页，点「加载」，看到加载成功回调后点「是否有效」，有效时点「展示」。全屏广告关闭后回到当前页面。信息流会在按钮上方显示，点「销毁」可移除。每个页面自动保存各自的广告位 ID，「恢复默认」只重置当前页。冷启动和手动开屏共用开屏广告位。
@@ -105,6 +105,6 @@
 
 ## TopOn 自定义广告平台
 
-该适配器仅支持带 eCPM 的主 SDK，1.4.0.7 不包含该适配器。
+该适配器仅支持带 eCPM 的主 SDK，1.4.0.8 不包含该适配器。
 
 [TopOn 自定义广告平台](docs/TopOn-自定义广告平台接入说明.md)
