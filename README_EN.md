@@ -1,6 +1,6 @@
 # ATFOpenAdSDK for iOS
 
-[中文](README.md) · [TopOn custom ad platform](docs/TopOn-Custom-Ad-Platform.md)
+[中文](README.md)
 
 Run the demo on a physical device with iOS 15 or later. The SDK integration is in Objective-C. The custom feed views use Swift. The default test app is 棕榈树 (Palm Tree), with bundle ID `com.atf.adsdk.demo`.
 
@@ -102,3 +102,9 @@ From [RewardViewController.m](ATFOpenAdSDKDemo/RewardViewController.m). Check `v
 - **Missing SDK or linker errors.** Run `pod install` again, open the `.xcworkspace`, check the SDK and adapter versions against the Podfile and select a physical device.
 
 [MIT License](LICENSE)
+
+## TopOn custom ad platform
+
+Only SDK builds with eCPM support this adapter. Version 1.4.0.7 excludes it.
+
+[TopOn custom ad platform](docs/TopOn-Custom-Ad-Platform.md)

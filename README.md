@@ -1,6 +1,6 @@
 # ATFOpenAdSDK iOS 接入示例
 
-[English](README_EN.md) · [TopOn 自定义广告平台](docs/TopOn-自定义广告平台接入说明.md)
+[English](README_EN.md)
 
 用 iOS 15 或更高版本的真机运行。示例使用 Objective-C 接入 SDK，用 Swift 展示信息流自渲染素材。默认使用测试应用「棕榈树」，Bundle ID 为 `com.atf.adsdk.demo`。
 
@@ -102,3 +102,9 @@
 - **找不到 SDK 或无法链接**。重新执行 `pod install`，通过 `.xcworkspace` 打开，对照 Podfile 分别核对主 SDK 和适配器版本，并选择真机目标。
 
 [MIT 许可证](LICENSE)
+
+## TopOn 自定义广告平台
+
+该适配器仅支持带 eCPM 的主 SDK，1.4.0.7 不包含该适配器。
+
+[TopOn 自定义广告平台](docs/TopOn-自定义广告平台接入说明.md)
