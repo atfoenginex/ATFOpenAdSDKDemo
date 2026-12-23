@@ -5,7 +5,7 @@
 #   - https://cdn.cocoapods.org
 
 atfo_version = '1.4.0.6'
-atfo_sdk_version = '1.4.0.7'
+atfo_sdk_version = '1.4.0.8'
 
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/atfoenginex/atfo-specs.git'
@@ -23,14 +23,14 @@ target 'ATFOpenAdSDKDemo' do
 
   # 三方广告适配器（按需增删），与主 SDK 保持同一版本。
   pod 'ATFOBaiduAdapter', atfo_version
-  pod 'ATFOBeiZiAdapter', atfo_version
-  pod 'ATFOGDTAdapter', atfo_version
-  pod 'ATFOGroMoreAdapter', atfo_version
-  pod 'ATFOMeiShuAdapter', atfo_version
-  pod 'ATFONoahAdapter', atfo_version
-  pod 'ATFONoahAdapter/UTDID', atfo_version
+  pod 'ATFOBeiZiAdapter', '1.4.0.8'
+  pod 'ATFOGDTAdapter', '1.4.0.8'
+  pod 'ATFOGroMoreAdapter', '1.4.0.8'
+  pod 'ATFOMeiShuAdapter', '1.4.0.8'
+  pod 'ATFONoahAdapter', '1.4.0.8'
+  pod 'ATFONoahAdapter/UTDID', '1.4.0.8'
   pod 'ATFOQuMengAdapter', atfo_version
-  pod 'ATFOSigmobAdapter', atfo_version
+  pod 'ATFOSigmobAdapter', '1.4.0.8'
   pod 'ATFOYoukuAdapter', atfo_version
 end
 
