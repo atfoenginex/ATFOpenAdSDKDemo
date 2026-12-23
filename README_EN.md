@@ -7,7 +7,7 @@ Run the demo on a physical device with iOS 15 or later. The SDK integration is i
 ## Run in three steps
 
 1. **Set the secret.** From the repository root, run `cp -n ATFOpenAdSDKDemo/DemoSecret.h.example ATFOpenAdSDKDemo/DemoSecret.h`. Replace the placeholder in the local `DemoSecret.h` with the secret for the test app. Git ignores this file. Leave it beside the source files and keep it out of the Xcode project and bundle resources.
-2. **Install dependencies.** Run `pod install` from the repository root. The SDK and adapters share the `atfo_version` variable at the top of the [Podfile](Podfile). For your own app, select the adapters you need and keep the relevant dependency fixes in `post_install`.
+2. **Install dependencies.** Run `pod install` from the repository root. This SDK build excludes eCPM. The [Podfile](Podfile) uses `pod 'ATFOpenAdSDK', '1.4.0.7'` for the SDK and keeps adapters at `1.4.0.6`. For your own app, select the adapters you need and keep the relevant dependency fixes in `post_install`.
 3. **Run the app.** Open `ATFOpenAdSDKDemo.xcworkspace` in Xcode. Choose the `ATFOpenAdSDKDemo` scheme and your device. Select your development team under Signing & Capabilities, keep automatic signing enabled and run. The demo attempts a cold-start splash by default. You can disable it in Settings (设置).
 
 Wait for the home screen to show 初始化成功. On an ad page tap 加载 (Load), wait for the load callback, check 是否有效 (Is valid), then tap 展示 (Show). Closing a full-screen ad returns you to the page. Feed ads appear above the buttons. Tap 销毁 (Destroy) to remove one. Each page saves its own slot ID. 恢复默认 (Restore default) resets only that page. Cold-start and manual splash ads share a slot.
@@ -99,6 +99,6 @@ From [RewardViewController.m](ATFOpenAdSDKDemo/RewardViewController.m). Check `v
 - **Missing secret (缺少密钥，见 README).** Check the file path, replace the placeholder and rebuild. You can browse the pages without a secret. The demo skips SDK initialization and ad requests.
 - **Initialization failed.** Read the error code and message on the home screen. Check that the environment, AppID, MediaID, secret and bundle ID belong together. Check connectivity and restart the app.
 - **No ad.** Start with the error code and message in the ad page log. Test slots do not guarantee fill. Check the app, environment and format, especially the two feed types. Reload if `isValid` returns `NO`.
-- **Missing SDK or linker errors.** Run `pod install` again, open the `.xcworkspace`, check that the SDK and adapters have matching versions and select a physical device.
+- **Missing SDK or linker errors.** Run `pod install` again, open the `.xcworkspace`, check the SDK and adapter versions against the Podfile and select a physical device.
 
 [MIT License](LICENSE)

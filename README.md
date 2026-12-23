@@ -7,7 +7,7 @@
 ## 三步跑起来
 
 1. **填写密钥**。在仓库根目录执行 `cp -n ATFOpenAdSDKDemo/DemoSecret.h.example ATFOpenAdSDKDemo/DemoSecret.h`。打开本地的 `DemoSecret.h`，把占位内容替换成与测试应用匹配的密钥。该文件已被 Git 忽略，留在源码同目录即可，无需加入 Xcode 工程或资源包。
-2. **安装依赖**。在仓库根目录执行 `pod install`。主 SDK 和适配器共用 [Podfile](Podfile) 顶部的 `atfo_version`。集成到自己的工程时按需选用适配器，并保留对应依赖需要的 `post_install` 处理。
+2. **安装依赖**。在仓库根目录执行 `pod install`。本版主 SDK 不带 eCPM。[Podfile](Podfile) 中主 SDK 使用 `pod 'ATFOpenAdSDK', '1.4.0.7'`，适配器保留在 `1.4.0.6`。集成到自己的工程时按需选用适配器，并保留对应依赖需要的 `post_install` 处理。
 3. **运行**。用 Xcode 打开 `ATFOpenAdSDKDemo.xcworkspace`，选择 `ATFOpenAdSDKDemo` 和真机，在 Signing & Capabilities 中选择自己的开发团队，保持自动签名，点击运行。默认会尝试一次冷启动开屏，可在首页「设置」中关闭。
 
 先确认首页显示「初始化成功」。进入广告页，点「加载」，看到加载成功回调后点「是否有效」，有效时点「展示」。全屏广告关闭后回到当前页面。信息流会在按钮上方显示，点「销毁」可移除。每个页面自动保存各自的广告位 ID，「恢复默认」只重置当前页。冷启动和手动开屏共用开屏广告位。
@@ -99,6 +99,6 @@
 - **缺少密钥，见 README**。检查文件名和路径，确认已替换占位内容，然后重新编译。未填写密钥时仍可打开页面，Demo 会跳过初始化和广告请求。
 - **初始化失败**。先看首页的错误码和错误信息，再核对环境、AppID、MediaID、密钥及 Bundle ID 是否属于同一应用，检查网络并确认已重启。
 - **没广告**。先看广告页日志中失败回调的错误码和错误信息。测试广告位不保证一直有填充。确认广告位与应用、环境和广告形态匹配，尤其要区分模板与自渲染。若 `isValid` 为 `NO`，请重新加载。
-- **找不到 SDK 或无法链接**。重新执行 `pod install`，通过 `.xcworkspace` 打开，确认主 SDK 与适配器使用相同版本，并选择真机目标。
+- **找不到 SDK 或无法链接**。重新执行 `pod install`，通过 `.xcworkspace` 打开，对照 Podfile 分别核对主 SDK 和适配器版本，并选择真机目标。
 
 [MIT 许可证](LICENSE)
